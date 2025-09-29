@@ -1,0 +1,557 @@
+/* Upcoming Events Slider */
+.events-section {
+    padding: 80px 0 40px 0;
+    background: #f7f7f7;
+    text-align: center;
+    position: relative;
+    min-height: 350px;
+}
+.events-section h3 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #222;
+}
+.event-slider {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    background: rgba(255,255,255,0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: background 0.3s;
+}
+.event-slide {
+    display: none;
+    padding: 32px 24px 24px 24px;
+    min-height: 180px;
+    transition: opacity 0.5s;
+    border-radius: 12px;
+}
+.event-slide.active {
+    display: block;
+    animation: fadeIn 0.7s;
+}
+.event-slide.no-events {
+    background: rgba(255,255,255,0.82);
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+}
+.event-slide.no-events .no-events-icon {
+    font-size: 2.5rem;
+    color: #bf0a30;
+    margin-bottom: 10px;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.event-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #bf0a30;
+}
+.event-date {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+.event-desc {
+    font-size: 1rem;
+    color: #222;
+}
+.event-slider-nav {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.event-slider-btn {
+    background: #bf0a30;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.event-slider-btn:hover, .event-slider-btn:focus {
+    background: #a00825;
+    transform: scale(1.08);
+}
+.event-slider-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    justify-content: center;
+}
+.event-slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.event-slider-dot.active {
+    background: #bf0a30;
+}
+@media (max-width: 600px) {
+    .event-slider {
+        max-width: 98vw;
+    }
+    .event-slide {
+        padding: 18px 6px 18px 6px;
+    }
+    .events-section {
+        min-height: 220px;
+    }
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: poppins;
+
+    
+}
+ul, ul.nav{
+    list-style: none;
+}
+a {
+    list-style: none;
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+    gap: 10px;
+}
+
+header .nav a:hover{
+    list-style: none;
+}
+a:hover, a:focus {
+    color: #bf0a30;
+    text-decoration: none;
+    
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    padding: 35px 100px 0;
+    position: absolute;
+    top:0;
+    z-index: 10;
+    width:100%;
+
+}
+
+header img{
+    height: 100px;
+    color: white;
+   
+}
+header h2 span{
+    color:#bf0a30;
+}
+header ul.nav{
+    display:flex;
+   
+
+}
+header ul.nav li{
+    margin:0 15px;
+}
+header ul.nav li a {
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+header ul.nav li a:hover, header ul.nav li a:focus {
+    background: none;
+    color: #bf0a30;
+    text-decoration: underline;
+}
+
+header ul.nav:first-child{
+    margin-left: 0;
+
+
+}
+header ul.nav:last-child{
+    margin-right: 0;
+}
+
+@media(max-width:1000px){
+    header{
+        padding:20px 50px;
+    }
+}
+
+@media(max-width:700px){
+    header{
+        flex-direction:column;
+    }
+    header h2{
+        margin-bottom: 15px;
+    }
+    header ul.nav li{
+        margin:0 7px;
+    }
+}
+
+section{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    padding:110px 100px;
+    color:#000;
+}
+
+@media (max-width: 1000px){
+    section{
+        padding:100px 50px;
+    }
+}
+
+@media(max-width:600px){
+    section{
+        padding:125px 30px;
+    }
+
+}
+section p{
+    max-width:800px;
+    text-align:center;
+    margin-bottom: 35px;
+    padding:0 20px;
+    line-height: 2;
+}
+
+.banner-area{
+    position: relative;
+    justify-content: center;
+    min-height:100vh;
+    color:#fff;
+  text-align: center;  
+  
+}
+
+.banner-area .banner-img{
+    background-image:url(banner1.png);
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    z-index: -1;
+    background-position: center center;
+}
+
+.banner-area .banner-img:after{
+    content: '';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-color: #000;
+    opacity: .7;
+
+}
+
+.banner-area h1{
+    margin-bottom: 15px;
+    font-size:65px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+.banner-area h1:hover {
+        color: rgba(191, 10, 48, 0.35);;
+}
+
+.banner-area h1.span{
+    color:#bf0a30;
+
+}
+   
+.banner-area h3{
+    font-size: 25px;
+    font-weight: 100;
+text-transform: uppercase;
+}
+.banner-area a.banner-btn {
+    padding: 15px 35px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid #bf0a30;
+    color: #bf0a30;
+    text-transform: uppercase;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s, color 0.2s, border 0.2s, transform 0.2s;
+    display: inline-block;
+    backdrop-filter: blur(2px);
+}
+.banner-area a.banner-btn:hover, .banner-area a.banner-btn:focus {
+    background: rgba(191,10,48,0.12);
+    color: #a00825;
+    border-color: #a00825;
+    transform: translateY(-2px) scale(1.03);
+}
+
+@media(max-width:800px){
+    .banner-area{
+        min-height: 600px;
+    }
+    .bannner-area h1{
+        font-size: 27px;
+    }
+    .banner-area h3{
+        font-size: 20px;
+    }
+    .banner-area a.banner-btn{
+        padding: 8px 20px;
+    }
+
+}
+
+ul.about-content{
+    width:100%;
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:center ;
+}
+
+.about-content li{
+    padding:20px;
+    height:500px;
+    background-clip: content-box;
+    background-size: cover;
+    background-position: center;
+}
+
+.about-left{
+    flex-basis:30%;
+    background-image:url(about\ us.png);
+
+    
+}
+
+.about-right{
+    flex-basis:70%;
+
+}
+
+.about-right h2{
+    font-size: 35px;
+    margin-bottom: 3%;
+}
+
+.about-area p{
+    max-width:800px;
+    margin-bottom:35px;
+    line-height:1.5;
+    text-align:left;
+    padding-left:0;
+}
+
+.section-title{
+    text-transform: uppercase;
+    font-size:50px;
+    margin-bottom: 5%;
+
+}
+
+.section-title span{
+    color:#bf0a30;
+}
+
+.about-btn{
+    padding:15px 35px;
+    background:#bf0a30;
+    border-radius:50px;
+    text-transform: uppercase;
+    color:#fff;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer;
+}
+.about-btn:hover, .about-btn:focus {
+    background: #a00825;
+    color: #fff;
+    transform: translateY(-2px) scale(1.03);
+}
+/* Simple CSS image slider for .banner-img */
+.banner-area .banner-img {
+    animation: bannerSlide 18s infinite;
+}
+@keyframes bannerSlide {
+    0% { background-image: url(banner1.png); }
+    33% { background-image: url(tree.jpg); }
+    34% { background-image: url(banner1.png); }
+    66% { background-image: url(banner2.png); }
+    67% { background-image: url(tree.jpg); }
+    100% { background-image: url(buliding.jpg); }
+}
+
+@media(max-width:1000px){
+    .section-title{
+        font-size:35px;
+
+    }
+    .about-left,
+    .about-right{
+        flex-basis:100%;
+    }
+    .about-content li{
+        padding:8px;
+    }
+}
+
+@media(max-width:700px){
+    .about-right p{
+        display:none;
+    }
+}
+   
+
+.msg-area{
+    background: linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)), url(tree.jpg);
+    background-size :cover;
+    background-position: center;
+    background-attachment: fixed;
+    color:#fff;
+    text-align: center;
+
+}
+
+ul.service-content{
+    width:100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+}
+
+.service-content li{
+    padding:0 30px;
+    flex-basis: 33%;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.service-content li:hover, .service-content li:focus-within {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+    transform: translateY(-2px) scale(1.01);
+}
+.service-content img{
+    width:100%;
+    margin-bottom:20px;
+}
+.service-content li h4{
+    font-size: 20px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 3px;
+
+
+}
+
+.service-content li p{
+    margin:0;
+}
+
+@media(max-width:1000px){
+    .service-content li{
+        flex-basis: 100%;
+        margin-bottom: 35px;
+
+    }
+    .service-content li:last-child{
+        margin-bottom: 0;
+    }
+    .service-content li p {
+        padding: 0;
+    }
+}
+
+ul.contact-content{
+    width:100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.contact-content li{
+    padding: 0 30px;
+    flex-basis: 33%;
+    text-align: center;
+
+}
+
+.contact-content li svg{
+    width: 40px;
+    height: 40px;
+    color:#bf0a30;
+    margin-bottom:25px;
+}
+
+.contact-content li p{
+    margin: 0;
+}
+
+@media (max-width:1000px){
+    .contact-content li{
+        flex-basis: 100%;
+        margin-bottom: 65px;
+
+    }
+    .contact-content li:last-child{
+        margin-bottom: 0;
+    }
+    .contact-content li p{
+        padding: 0;
+    }
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color:#fff;
+    background-color: #000;
+   padding: 60px 0;
+}
